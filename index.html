@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI English Journey</title>
+<style>
+  body { font-family: system-ui; margin: 0; background: #f7f9fc; color: #222; max-width: 680px; margin: auto; padding: 1rem;}
+  header { background: #0c4; color: white; padding: 0.5rem 1rem; }
+  button, input { font: inherit; margin: 0.25rem; padding: 0.5rem; border-radius: 4px; border: 1px solid #ddd; background: white; cursor: pointer; }
+  button:hover { background: #f0f0f0; }
+  section { margin-top: 1rem; }
+  img { max-width: 100%; border-radius: 6px; margin: 0.5rem 0; }
+  ul.vocab-list { list-style: none; padding: 0; }
+  ul.vocab-list li { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid #eee; }
+  ul.vocab-list li.done { opacity: 0.6; text-decoration: line-through; }
+  .badge { display: inline-block; margin: 0.25rem 0.5rem; padding: 0.25rem 0.5rem; border-radius: 12px; background: #ffdf00; }
+  .hidden { display: none; }
+  .choices button { min-width: 80px; }
+  .hints li { list-style: disc; margin-left: 1.5rem; }
+  .vocab-controls button { margin-left: 0.5rem; }
+  input[type="text"] { width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 AI English Journey</h1>
+  <small id="progressInfo">Level A1+ • 120 pts • 🔥 3</small>
+</header>
+
+<!-- Dashboard -->
+<section id="dashboardSection">
+  <h2>Today’s 10-min Flow</h2>
+  <ol>
+    <li><button data-view="aiWelcome">🎮 Ice Breaker</button></li>
+    <li><button data-view="guessTopic">🔍 Guess Topic</button></li>
+    <li><button data-view="vocabNotebook">📚 Notebook</button></li>
+  </ol>
+  <h3>Badges</h3>
+  <div id="badgesContainer"></div>
+</section>
+
+<!-- 3.1 AI Welcome & Ice Breaker -->
+<section id="aiWelcomeSection" class="hidden">
+  <h2>👋 Welcome back!</h2>
+  <p>Let’s warm up with Rock-Paper-Scissors.</p>
+
+  <div class="choices" id="choicesDiv">
+    <button data-choice="Rock">Rock</button>
+    <button data-choice="Paper">Paper</button>
+    <button data-choice="Scissors">Scissors</button>
+  </div>
+
+  <div id="outcomeDiv" class="hidden">
+    <p>You: <span id="userChoice"></span> • AI: <span id="aiChoice"></span></p>
+    <h3 id="resultText"></h3>
+  </div>
+</section>
+
+<!-- 3.2 Guess the Topic -->
+<section id="guessTopicSection" class="hidden">
+  <h2>🔍 Guess the Topic</h2>
+  <img id="guessTopicImage" src="" alt="lesson prompt" />
+  <div id="guessInputArea">
+    <input type="text" id="guessInput" placeholder="Your guess…" />
+    <button id="guessSubmitBtn">Submit</button>
+  </div>
+  <ul id="hintsList" class="hints"></ul>
+  <div id="revealArea" class="hidden">
+    <h3>🎉 It’s “<span id="revealTopic"></span>”</h3>
+    <p id="revealDescription"></p>
+  </div>
+</section>
+
+<!-- 3.10 Vocabulary Notebook -->
+<section id="vocabNotebookSection" class="hidden">
+  <header>
+    <button id="backToDashboardBtn">← Back</button>
+    <h2>📚 Vocabulary Notebook</h2>
+    <small id="vocabProgress"></small>
+  </header>
+  <input type="text" id="vocabSearch" placeholder="Search…" />
+  <button id="toggleAddWordBtn">+ Add Word</button>
+
+  <div id="addWordForm" class="hidden">
+    <input type="text" id="newEngWord" placeholder="English word" />
+    <input type="text" id="newMeaning" placeholder="Meaning" />
+    <input type="text" id="newExample" placeholder="Example (optional)" />
+    <button id="saveWordBtn">Save</button>
+  </div>
+
+  <ul class="vocab-list" id="vocabList"></ul>
+</section>
+
+<script>
+  // Data & state
+
+  // Simulate images.json
+  const images = [
+    {
+      image: "https://via.placeholder.com/640x360?text=Shopping+at+Market",
+      topic: "Shopping at the Market",
+      description: "Buying fresh produce in the souq.",
+      keywords: ["market", "shopping", "souq"],
+      hints: ["Fresh fruits", "Busy vendors", "Prices"]
+    },
+    {
+      image: "https://via.placeholder.com/640x360?text=Going+to+School",
+      topic: "Going to School",
+      description: "Students walking with backpacks.",
+      keywords: ["school", "student", "class"],
+      hints: ["Books", "Uniforms", "Morning bell"]
+    },
+    // Add more images if needed
+  ];
+
+  // Sample vocab initial data
+  const sampleVocab = [
+    { id: 1, eng: "market", meaning: "place to buy goods", example: "I visit the market every Friday.", learned: true, date: "2025-08-05" },
+    { id: 2, eng: "vendor", meaning: "person who sells", example: "The vendor sells fresh fruit.", learned: false, date: "2025-08-05" }
+  ];
+
+  // Overall progress state
+  let progress = {
+    points: 120,
+    streak: 3,
+    level: "A1+",
+    badges: ["First Steps", "Conversation Starter"],
+  };
+
+  // Vocabulary list state
+  let vocabList = [];
+
+  // Current view tracker
+  let currentView = 'dashboard';
+
+  // Helpers to show/hide sections
+  function showView(view) {
+    currentView = view;
+    document.getElementById('dashboardSection').classList.add('hidden');
+    document.getElementById('aiWelcomeSection').classList.add('hidden');
+    document.getElementById('guessTopicSection').classList.add('hidden');
+    document.getElementById('vocabNotebookSection').classList.add('hidden');
+
+    switch(view) {
+      case 'dashboard': document.getElementById('dashboardSection').classList.remove('hidden'); break;
+      case 'aiWelcome': document.getElementById('aiWelcomeSection').classList.remove('hidden'); resetAIWelcome(); break;
+      case 'guessTopic': document.getElementById('guessTopicSection').classList.remove('hidden'); initGuessTopic(); break;
+      case 'vocabNotebook': document.getElementById('vocabNotebookSection').classList.remove('hidden'); renderVocabList(); break;
+    }
+  }
+
+  // Update progress info and badges
+  function updateProgressUI() {
+    document.getElementById('progressInfo').textContent = `Level ${progress.level} • ${progress.points} pts • 🔥 ${progress.streak}`;
+    const badgesContainer = document.getElementById('badgesContainer');
+    badgesContainer.innerHTML = '';
+    progress.badges.forEach(badge => {
+      const span = document.createElement('span');
+      span.className = "badge";
+      span.textContent = "🏅 " + badge;
+      badgesContainer.appendChild(span);
+    });
+  }
+
+  // ------------ AI Welcome & Ice Breaker ---------------
+  const choicesDiv = document.getElementById('choicesDiv');
+  const outcomeDiv = document.getElementById('outcomeDiv');
+  const userChoiceSpan = document.getElementById('userChoice');
+  const aiChoiceSpan = document.getElementById('aiChoice');
+  const resultText = document.getElementById('resultText');
+
+  function resetAIWelcome() {
+    choicesDiv.style.display = 'block';
+    outcomeDiv.classList.add('hidden');
+    userChoiceSpan.textContent = '';
+    aiChoiceSpan.textContent = '';
+    resultText.textContent = '';
+  }
+
+  choicesDiv.onclick = (event) => {
+    if (event.target.tagName !== 'BUTTON') return;
+
+    const user = event.target.getAttribute('data-choice');
+    const aiOptions = ['Rock', 'Paper', 'Scissors'];
+    const ai = aiOptions[Math.floor(Math.random() * aiOptions.length)];
+
+    userChoiceSpan.textContent = user;
+    aiChoiceSpan.textContent = ai;
+
+    function win(u, a) {
+      return (u === 'Rock' && a === 'Scissors') ||
+             (u === 'Paper' && a === 'Rock') ||
+             (u === 'Scissors' && a === 'Paper');
+    }
+
+    if (user === ai) {
+      resultText.textContent = 'Tie 🤝';
+    } else if (win(user, ai)) {
+      resultText.textContent = 'You win 🎉';
+      progress.points += 10;
+    } else {
+      resultText.textContent = 'I win 😊';
+      progress.points += 5;
+    }
+    updateProgressUI();
+
+    choicesDiv.style.display = 'none';
+    outcomeDiv.classList.remove('hidden');
+
+    setTimeout(() => {
+      showView('guessTopic');
+    }, 2500);
+  };
+
+  // --------- Guess the Topic --------------
+  const guessTopicImage = document.getElementById('guessTopicImage');
+  const guessInput = document.getElementById('guessInput');
+  const guessSubmitBtn = document.getElementById('guessSubmitBtn');
+  const hintsList = document.getElementById('hintsList');
+  const revealArea = document.getElementById('revealArea');
+  const revealTopic = document.getElementById('revealTopic');
+  const revealDescription = document.getElementById('revealDescription');
+  const guessInputArea = document.getElementById('guessInputArea');
+
+  let guessIdx = 0;
+  let guessStage = 'ask'; // ask -> hint -> reveal
+
+  function initGuessTopic() {
+    // Random image for demonstration
+    guessIdx = Math.floor(Math.random() * images.length);
+    const topic = images[guessIdx];
+
+    guessTopicImage.src = topic.image;
+    guessTopicImage.alt = topic.topic + " image";
+
+    guessInput.value = '';
+    hintsList.innerHTML = '';
+    revealArea.classList.add('hidden');
+    guessInputArea.classList.remove('hidden');
+
+    guessStage = 'ask';
+  }
+
+  function doGuessCheck() {
+    const topic = images[guessIdx];
+    const guessText = guessInput.value.trim().toLowerCase();
+    if (!guessText) return;
+
+    const isCorrect = topic.keywords.some(k => guessText.includes(k.toLowerCase()));
+
+    if (isCorrect) {
+      progress.points += 15;
+      showReveal(topic);
+    } else {
+      progress.points += 5;
+      if (guessStage === 'ask') {
+        guessStage = 'hint';
+        showHints(topic);
+      } else {
+        showReveal(topic);
+      }
+    }
+    updateProgressUI();
+  }
+
+  function showHints(topic) {
+    hintsList.innerHTML = '';
+    topic.hints.forEach(h => {
+      const li = document.createElement('li');
+      li.textContent = h;
+      hintsList.appendChild(li);
+    });
+    guessStage = 'hint';
+  }
+
+  function showReveal(topic) {
+    guessInputArea.classList.add('hidden');
+    hintsList.innerHTML = '';
+    revealTopic.textContent = topic.topic;
+    revealDescription.textContent = topic.description;
+    revealArea.classList.remove('hidden');
+
+    setTimeout(() => {
+      showView('vocabNotebook');
+    }, 2500);
+  }
+
+  guessSubmitBtn.onclick = doGuessCheck;
+
+  // Also allow pressing Enter key in guess box
+  guessInput.onkeydown = e => {
+    if (e.key === 'Enter') doGuessCheck();
+  };
+
+  // ----------- Vocabulary Notebook --------------
+  const backToDashboardBtn = document.getElementById('backToDashboardBtn');
+  const vocabSearch = document.getElementById('vocabSearch');
+  const toggleAddWordBtn = document.getElementById('toggleAddWordBtn');
+  const addWordForm = document.getElementById('addWordForm');
+  const newEngWord = document.getElementById('newEngWord');
+  const newMeaning = document.getElementById('newMeaning');
+  const newExample = document.getElementById('newExample');
+  const saveWordBtn = document.getElementById('saveWordBtn');
+  const vocabListUl = document.getElementById('vocabList');
+  const vocabProgress = document.getElementById('vocabProgress');
+
+  // Load vocab from localStorage or sample on start
+  function loadVocab() {
+    const saved = localStorage.getItem('vocabList');
+    if (saved) {
+      try {
+        vocabList = JSON.parse(saved);
+      } catch { 
+        vocabList = sampleVocab.slice();
+      }
+    } else {
+      vocabList = sampleVocab.slice();
+    }
+  }
+
+  function saveVocab() {
+    localStorage.setItem('vocabList', JSON.stringify(vocabList));
+  }
+
+  function renderVocabList() {
+    const filter = vocabSearch.value.trim().toLowerCase();
+    vocabListUl.innerHTML = '';
+
+    const filtered = vocabList.filter(w => w.eng.toLowerCase().includes(filter));
+
+    const learnedCount = vocabList.filter(w => w.learned).length;
+    vocabProgress.textContent = `${learnedCount}/${vocabList.length} mastered`;
+
+    filtered.forEach(word => {
+      const li = document.createElement('li');
+      li.className = word.learned ? 'done' : '';
+      li.innerHTML = `
+        <strong>${word.eng}</strong> – ${word.meaning} 
+        ${word.example ? `<em> “${word.example}”</em>` : ''}
+        <span class="vocab-controls">
+          <button class="toggleLearnBtn">${word.learned ? '✅' : '📝'}</button>
+          <button class="deleteBtn">🗑️</button>
+        </span>
+      `;
+      // Toggle learned status
+      li.querySelector('.toggleLearnBtn').onclick = () => {
+        word.learned = !word.learned;
+        saveVocab();
+        renderVocabList();
+      };
+      // Delete entry
+      li.querySelector('.deleteBtn').onclick = () => {
+        vocabList = vocabList.filter(w => w.id !== word.id);
+        saveVocab();
+        renderVocabList();
+      };
+      vocabListUl.appendChild(li);
+    });
+  }
+
+  toggleAddWordBtn.onclick = () => {
+    if (addWordForm.classList.contains('hidden')) {
+      addWordForm.classList.remove('hidden');
+      newEngWord.focus();
+    } else {
+      addWordForm.classList.add('hidden');
+      clearAddWordForm();
+    }
+  };
+
+  function clearAddWordForm() {
+    newEngWord.value = '';
+    newMeaning.value = '';
+    newExample.value = '';
+  }
+
+  saveWordBtn.onclick = () => {
+    const eng = newEngWord.value.trim();
+    const meaning = newMeaning.value.trim();
+    const example = newExample.value.trim();
+    if(!eng || !meaning) {
+      alert('Please enter English word and its meaning.');
+      return;
+    }
+    // Add new word
+    vocabList.push({
+      id: Date.now(),
+      eng,
+      meaning,
+      example,
+      learned: false,
+      date: new Date().toISOString().slice(0,10),
+    });
+    saveVocab();
+    clearAddWordForm();
+    addWordForm.classList.add('hidden');
+    renderVocabList();
+  };
+
+  vocabSearch.oninput = renderVocabList;
+
+  backToDashboardBtn.onclick = () => showView('dashboard');
+
+  // Dashboard buttons navigation
+  document.querySelectorAll('#dashboardSection button').forEach(button => {
+    button.onclick = () => {
+      const v = button.getAttribute('data-view');
+      showView(v);
+    };
+  });
+
+  // Initialization
+  loadVocab();
+  updateProgressUI();
+  showView('dashboard');
+
+</script>
+
+</body>
+</html>

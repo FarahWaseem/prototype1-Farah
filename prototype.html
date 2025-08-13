@@ -1,0 +1,1166 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Prototype 1: AI-Powered English Learning Journey for Gaza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+    <style>
+        :root {
+            --primary: #D2691E;
+            --secondary: #8B6914;
+            --accent: #CD853F;
+            --neutral: #2C1810;
+            --base-100: #FFF8DC;
+            --base-200: #F5E6D3;
+            --base-300: #E6D7C3;
+            --info: #1E90FF;
+            --success: #32CD32;
+            --warning: #FFA500;
+            --error: #DC143C;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--base-100) 0%, var(--base-200) 100%);
+            color: var(--neutral);
+        }
+        
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, 
+                rgba(210, 105, 30, 0.1) 0%, 
+                rgba(139, 105, 20, 0.15) 50%, 
+                rgba(205, 133, 63, 0.1) 100%);
+        }
+        
+        .palestine-pattern {
+            background-image: 
+                repeating-linear-gradient(45deg, 
+                    rgba(0, 0, 0, 0.03) 0px, 
+                    rgba(0, 0, 0, 0.03) 2px, 
+                    transparent 2px, 
+                    transparent 4px);
+        }
+        
+        .toc-sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(255, 248, 220, 0.95);
+            backdrop-filter: blur(10px);
+            border-right: 2px solid var(--base-300);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+        
+        .section-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(210, 105, 30, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(210, 105, 30, 0.15);
+        }
+        
+        .chart-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .citation-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted var(--primary);
+            transition: all 0.2s ease;
+        }
+        
+        .citation-link:hover {
+            color: var(--secondary);
+            border-bottom-style: solid;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(210, 105, 30, 0.1), rgba(205, 133, 63, 0.1));
+            border-left: 4px solid var(--primary);
+        }
+        
+        @media (max-width: 1024px) {
+            .toc-sticky {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .toc-sticky.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+  </head>
+
+  <body>
+    <!-- Table of Contents -->
+    
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section id="hero" class="hero-gradient palestine-pattern">
+        <div class="container mx-auto px-4 sm:px-6 py-16">
+          <!-- Bento Grid Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            <!-- Main Title Block -->
+            <div class="lg:col-span-2 space-y-6">
+              <div class="space-y-4">
+                <h1 class="serif text-3xl sm:text-4xl lg:text-6xl font-bold text-neutral leading-tight">
+                  <span class="italic text-primary">Revolutionizing</span>
+                  <br/>
+                  English Learning for Gaza
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-700 max-w-2xl">
+                  A comprehensive 60-day AI-powered journey designed specifically for beginners in regions with unreliable internet connectivity
+                </p>
+              </div>
+
+              <!-- Key Stats Grid -->
+              <div class="grid grid-cols-2 gap-4 mt-8">
+                <div class="bg-white/70 backdrop-blur-sm rounded-lg p-4 border border-primary/20">
+                  <div class="text-2xl font-bold text-primary">60</div>
+                  <div class="text-sm text-gray-600">Days Program</div>
+                </div>
+                <div class="bg-white/70 backdrop-blur-sm rounded-lg p-4 border border-primary/20">
+                  <div class="text-2xl font-bold text-primary">AI</div>
+                  <div class="text-sm text-gray-600">Powered Tutor</div>
+                </div>
+                <div class="bg-white/70 backdrop-blur-sm rounded-lg p-4 border border-primary/20">
+                  <div class="text-2xl font-bold text-primary">Offline</div>
+                  <div class="text-sm text-gray-600">First Design</div>
+                </div>
+                <div class="bg-white/70 backdrop-blur-sm rounded-lg p-4 border border-primary/20">
+                  <div class="text-2xl font-bold text-primary">Cultural</div>
+                  <div class="text-sm text-gray-600">Integration</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Element -->
+            <div class="relative">
+              <img src="https://kimi-web-img.moonshot.cn/img/eceurope.org/64ce6481334bdf4cb3fd689b44560279352f22c0.jpg" alt="Palestinian student using tablet for language learning" class="w-full h-80 object-cover rounded-2xl shadow-2xl" size="medium" aspect="wide" style="photo" query="palestinian student using tablet" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent rounded-2xl"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Concept -->
+      <section id="core-concept" class="py-16 px-4 sm:px-6">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">Core Platform Concept</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="section-card rounded-xl p-8">
+              <div class="flex items-center mb-6">
+                <i class="fas fa-robot text-3xl text-primary mr-4"></i>
+                <h3 class="serif text-2xl font-bold">AI-Driven Learning</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                The platform employs <a href="https://talkpal.ai/ai-tutor-for-english-revolutionize-your-language-learning-today/" class="citation-link">adaptive AI technology</a> to create personalized learning paths that dynamically adjust to each user&#39;s proficiency level and learning pace.
+              </p>
+              <div class="highlight-box p-4 rounded-lg">
+                <p class="text-sm"><strong>Key Innovation:</strong> AI continuously monitors performance and adapts content difficulty in real-time, ensuring optimal challenge levels for sustained engagement.</p>
+              </div>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <div class="flex items-center mb-6">
+                <i class="fas fa-comments text-3xl text-primary mr-4"></i>
+                <h3 class="serif text-2xl font-bold">Conversational Focus</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                All language skills are taught through the lens of daily conversation, with <a href="https://www.fastinfoclass.com/blogs/daily-english-conversation-practice-topics/" class="citation-link">carefully curated topics</a> that build practical communication abilities.
+              </p>
+              <div class="highlight-box p-4 rounded-lg">
+                <p class="text-sm"><strong>Methodology:</strong> Each day focuses on a specific theme, integrating vocabulary, grammar, and cultural context into meaningful dialogues.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="section-card rounded-xl p-6 text-center">
+              <i class="fas fa-wifi-slash text-4xl text-primary mb-4"></i>
+              <h4 class="font-bold mb-2">Offline-First Design</h4>
+              <p class="text-sm text-gray-600">Robust offline functionality ensures learning continuity in areas with unstable internet like Gaza</p>
+            </div>
+            <div class="section-card rounded-xl p-6 text-center">
+              <i class="fas fa-flag text-4xl text-primary mb-4"></i>
+              <h4 class="font-bold mb-2">Cultural Identity</h4>
+              <p class="text-sm text-gray-600">Palestinian cultural themes and contexts make learning relatable and meaningful</p>
+            </div>
+            <div class="section-card rounded-xl p-6 text-center">
+              <i class="fas fa-gamepad text-4xl text-primary mb-4"></i>
+              <h4 class="font-bold mb-2">Gamified Learning</h4>
+              <p class="text-sm text-gray-600">Points, badges, and progress tracking maintain motivation throughout the journey</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 60-Day Journey Structure -->
+      <section id="journey-structure" class="py-16 px-4 sm:px-6 bg-base-200/50">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">The 60-Day Learning Journey</h2>
+
+          <!-- Journey Timeline Visualization -->
+          <div class="mb-16">
+            <div class="chart-container">
+              <h3 class="text-xl font-bold mb-6 text-center">Learning Progression Timeline</h3>
+              <div class="relative">
+                <!-- Timeline visualization -->
+                <div class="flex justify-between items-center mb-8">
+                  <div class="text-center w-1/3">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold mx-auto mb-2">1</div>
+                    <h4 class="font-bold text-primary">Basic Foundations</h4>
+                    <p class="text-sm text-gray-600">Days 1-20</p>
+                  </div>
+                  <div class="flex-1 h-1 bg-gradient-to-r from-primary to-secondary mx-4"></div>
+                  <div class="text-center w-1/3">
+                    <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold mx-auto mb-2">2</div>
+                    <h4 class="font-bold text-secondary">Intermediate Skills</h4>
+                    <p class="text-sm text-gray-600">Days 21-40</p>
+                  </div>
+                  <div class="flex-1 h-1 bg-gradient-to-r from-secondary to-accent mx-4"></div>
+                  <div class="text-center w-1/3">
+                    <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold mx-auto mb-2">3</div>
+                    <h4 class="font-bold text-accent">Advanced Mastery</h4>
+                    <p class="text-sm text-gray-600">Days 41-60</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Phases -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="section-card rounded-xl p-6">
+              <h3 class="serif text-xl font-bold mb-4 text-primary">Phase 1: Foundations</h3>
+              <p class="text-gray-700 mb-4">Essential vocabulary and simple sentence structures for everyday communication.</p>
+              <ul class="text-sm space-y-2 text-gray-600">
+                <li>• Greetings and introductions</li>
+                <li>• Numbers, colors, family</li>
+                <li>• Present simple tense</li>
+                <li>• Daily routines and habits</li>
+              </ul>
+            </div>
+
+            <div class="section-card rounded-xl p-6">
+              <h3 class="serif text-xl font-bold mb-4 text-secondary">Phase 2: Intermediate</h3>
+              <p class="text-gray-700 mb-4">Expanded vocabulary and more complex grammar for fuller self-expression.</p>
+              <ul class="text-sm space-y-2 text-gray-600">
+                <li>• Past and future tenses</li>
+                <li>• Comparatives and superlatives</li>
+                <li>• Modal verbs and requests</li>
+                <li>• Describing experiences</li>
+              </ul>
+            </div>
+
+            <div class="section-card rounded-xl p-6">
+              <h3 class="serif text-xl font-bold mb-4 text-accent">Phase 3: Advanced</h3>
+              <p class="text-gray-700 mb-4">Fluency development and complex communication scenarios.</p>
+              <ul class="text-sm space-y-2 text-gray-600">
+                <li>• Present perfect and conditionals</li>
+                <li>• Expressing opinions and debate</li>
+                <li>• Idiomatic expressions</li>
+                <li>• Advanced conversation skills</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daily User Flow -->
+      <section id="daily-flow" class="py-16 px-4 sm:px-6">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">Daily Interaction Flow</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Online Flow -->
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-wifi text-primary mr-3"></i>
+                Online Experience
+              </h3>
+
+              <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                  <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">1</div>
+                  <div>
+                    <h4 class="font-bold mb-1">AI Welcome &amp; Goal Setting</h4>
+                    <p class="text-sm text-gray-600">Personalized greeting with daily objectives and progress recap</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">2</div>
+                  <div>
+                    <h4 class="font-bold mb-1">Topic Introduction</h4>
+                    <p class="text-sm text-gray-600">Cultural context and vocabulary presentation with Palestinian themes</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">3</div>
+                  <div>
+                    <h4 class="font-bold mb-1">Interactive Practice</h4>
+                    <p class="text-sm text-gray-600">AI-driven conversation and role-play with real-time feedback</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">4</div>
+                  <div>
+                    <h4 class="font-bold mb-1">Gamification &amp; Progress</h4>
+                    <p class="text-sm text-gray-600">Points, badges, and encouragement for continued motivation</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Offline Flow -->
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-wifi-slash text-secondary mr-3"></i>
+                Offline Adaptation
+              </h3>
+
+              <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                  <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">1</div>
+                  <div>
+                    <h4 class="font-bold mb-1">Pre-cached Content</h4>
+                    <p class="text-sm text-gray-600">Downloaded lessons with goals and topic introductions</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">2</div>
+                  <div>
+                    <h4 class="font-bold mb-1">Cached Practice</h4>
+                    <p class="text-sm text-gray-600">Pre-scripted AI responses and conversation frameworks</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">3</div>
+                  <div>
+                    <h4 class="font-bold mb-1">Simplified Feedback</h4>
+                    <p class="text-sm text-gray-600">Common error explanations and self-assessment guides</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">4</div>
+                  <div>
+                    <h4 class="font-bold mb-1">Local Storage</h4>
+                    <p class="text-sm text-gray-600">Recordings and progress tracked for sync when online</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12">
+            <div class="chart-container">
+              <h3 class="text-xl font-bold mb-6 text-center">User Engagement Flow</h3>
+              <div class="grid grid-cols-1 md:grid-cols-7 gap-2 text-center">
+                <div class="bg-primary/10 rounded-lg p-4">
+                  <i class="fas fa-play text-primary text-2xl mb-2"></i>
+                  <p class="text-sm font-semibold">Start Lesson</p>
+                </div>
+                <div class="bg-primary/10 rounded-lg p-4">
+                  <i class="fas fa-lightbulb text-primary text-2xl mb-2"></i>
+                  <p class="text-sm font-semibold">Learn Topic</p>
+                </div>
+                <div class="bg-primary/10 rounded-lg p-4">
+                  <i class="fas fa-comments text-primary text-2xl mb-2"></i>
+                  <p class="text-sm font-semibold">Practice</p>
+                </div>
+                <div class="bg-primary/10 rounded-lg p-4">
+                  <i class="fas fa-chart-line text-primary text-2xl mb-2"></i>
+                  <p class="text-sm font-semibold">Get Feedback</p>
+                </div>
+                <div class="bg-primary/10 rounded-lg p-4">
+                  <i class="fas fa-trophy text-primary text-2xl mb-2"></i>
+                  <p class="text-sm font-semibold">Earn Rewards</p>
+                </div>
+                <div class="bg-primary/10 rounded-lg p-4">
+                  <i class="fas fa-save text-primary text-2xl mb-2"></i>
+                  <p class="text-sm font-semibold">Save Progress</p>
+                </div>
+                <div class="bg-primary/10 rounded-lg p-4">
+                  <i class="fas fa-calendar-day text-primary text-2xl mb-2"></i>
+                  <p class="text-sm font-semibold">Next Lesson</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Features -->
+      <section id="ai-features" class="py-16 px-4 sm:px-6 bg-base-200/50">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">AI Capabilities &amp; Features</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-xl font-bold mb-6 flex items-center">
+                <i class="fas fa-brain text-primary mr-3"></i>
+                Adaptive Learning Intelligence
+              </h3>
+              <p class="text-gray-700 mb-4">
+                The AI creates <a href="https://elearningindustry.com/understanding-adaptive-learning-how-ai-is-revolutionizing-personalized-education" class="citation-link">personalized learning paths</a> that continuously adjust based on user performance, strengths, and weaknesses.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li>• Continuous performance monitoring</li>
+                <li>• Dynamic content difficulty adjustment</li>
+                <li>• Targeted skill development</li>
+                <li>• Personalized pacing and progression</li>
+              </ul>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-xl font-bold mb-6 flex items-center">
+                <i class="fas fa-microphone text-primary mr-3"></i>
+                Speech Recognition &amp; Analysis
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Advanced speech technology provides <a href="https://talkpal.ai/master-fluency-fast-60-days-spoken-english-course-for-beginners/" class="citation-link">real-time pronunciation feedback</a> and fluency assessment.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li>• Pronunciation error detection</li>
+                <li>• Intonation and stress analysis</li>
+                <li>• Fluency and rhythm assessment</li>
+                <li>• On-device processing for offline use</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- AI Capabilities Visualization -->
+          <div class="section-card rounded-xl p-8">
+            <h3 class="serif text-2xl font-bold mb-6 text-center">AI Capability Matrix</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-comments text-primary text-2xl"></i>
+                </div>
+                <h4 class="font-bold mb-2">Conversational AI</h4>
+                <p class="text-sm text-gray-600">Natural dialogue simulation with contextual understanding</p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-chart-line text-secondary text-2xl"></i>
+                </div>
+                <h4 class="font-bold mb-2">Performance Analytics</h4>
+                <p class="text-sm text-gray-600">Real-time progress tracking and skill assessment</p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-cogs text-accent text-2xl"></i>
+                </div>
+                <h4 class="font-bold mb-2">Adaptive Content</h4>
+                <p class="text-sm text-gray-600">Dynamic lesson personalization based on user needs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offline Functionality -->
+      <section id="offline" class="py-16 px-4 sm:px-6">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">Offline Functionality &amp; Data Management</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-2xl font-bold mb-6">Offline Capabilities</h3>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <i class="fas fa-download text-primary mt-1"></i>
+                  <div>
+                    <h4 class="font-bold text-sm">Downloadable Lessons</h4>
+                    <p class="text-sm text-gray-600">Complete lesson packages with all necessary content</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <i class="fas fa-database text-primary mt-1"></i>
+                  <div>
+                    <h4 class="font-bold text-sm">Local Storage</h4>
+                    <p class="text-sm text-gray-600">
+                      <a href="https://moldstud.com/articles/p-implementing-offline-data-sync-in-hybrid-mobile-apps" class="citation-link">Robust local data management</a> for progress and recordings
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <i class="fas fa-sync text-primary mt-1"></i>
+                  <div>
+                    <h4 class="font-bold text-sm">Smart Synchronization</h4>
+                    <p class="text-sm text-gray-600">Seamless data sync when connectivity is restored</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-2xl font-bold mb-6">Offline AI Features</h3>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <i class="fas fa-comments text-primary mt-1"></i>
+                  <div>
+                    <h4 class="font-bold text-sm">Cached Dialogues</h4>
+                    <p class="text-sm text-gray-600">Pre-scripted conversation scenarios and responses</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <i class="fas fa-exclamation-triangle text-primary mt-1"></i>
+                  <div>
+                    <h4 class="font-bold text-sm">Common Error Database</h4>
+                    <p class="text-sm text-gray-600">Pre-loaded feedback for typical mistakes</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <i class="fas fa-microphone text-primary mt-1"></i>
+                  <div>
+                    <h4 class="font-bold text-sm">Lightweight Processing</h4>
+                    <p class="text-sm text-gray-600">On-device speech recognition and analysis</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Flow Diagram -->
+          <div class="section-card rounded-xl p-8">
+            <h3 class="serif text-2xl font-bold mb-6 text-center">Offline-Online Data Flow</h3>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+              <div class="text-center">
+                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                  <i class="fas fa-mobile-alt text-primary"></i>
+                </div>
+                <p class="text-sm font-semibold">User Device</p>
+              </div>
+              <div class="text-center">
+                <i class="fas fa-arrow-right text-gray-400 text-2xl"></i>
+                <p class="text-xs text-gray-500 mt-1">Download</p>
+              </div>
+              <div class="text-center">
+                <div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                  <i class="fas fa-cloud text-secondary"></i>
+                </div>
+                <p class="text-sm font-semibold">Cloud Server</p>
+              </div>
+              <div class="text-center">
+                <i class="fas fa-arrow-left text-gray-400 text-2xl"></i>
+                <p class="text-xs text-gray-500 mt-1">Sync</p>
+              </div>
+              <div class="text-center">
+                <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                  <i class="fas fa-chart-line text-accent"></i>
+                </div>
+                <p class="text-sm font-semibold">Progress Tracking</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cultural Integration -->
+      <section id="cultural" class="py-16 px-4 sm:px-6 bg-base-200/50">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">Palestinian Cultural Integration</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <div class="section-card rounded-xl p-8">
+              <div class="text-center mb-6">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.i-scmp.com/3f953dd1efbc215a62f143432caf74ba45d19021.jpg" alt="Traditional Palestinian keffiyeh pattern" class="w-full h-32 object-cover rounded-lg mb-4" size="small" aspect="wide" color="black" style="photo" query="Palestinian keffiyeh pattern" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <h3 class="serif text-xl font-bold">Visual Design</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                UI/UX incorporates <a href="https://www.shutterstock.com/search/palestine-symbol?image_type=vector" class="citation-link">Palestinian cultural motifs</a> and color palettes to create a familiar, engaging environment.
+              </p>
+              <ul class="text-sm space-y-1 text-gray-600">
+                <li>• Keffiyeh patterns and embroidery motifs</li>
+                <li>• Traditional Palestinian color schemes</li>
+                <li>• Local landmark iconography</li>
+                <li>• Culturally appropriate UI elements</li>
+              </ul>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <div class="text-center mb-6">
+                <img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/75464a4d26fa11058e30861d15722d995cef017c.jpg" alt="Traditional Palestinian maqluba dish" class="w-full h-32 object-cover rounded-lg mb-4" size="medium" aspect="wide" style="photo" query="Palestinian maqluba dish" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <h3 class="serif text-xl font-bold">Content Context</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                All learning materials and conversation topics are grounded in Palestinian daily life and cultural contexts.
+              </p>
+              <ul class="text-sm space-y-1 text-gray-600">
+                <li>• Local market scenarios</li>
+                <li>• Traditional food and customs</li>
+                <li>• Family and social structures</li>
+                <li>• Regional geography and landmarks</li>
+              </ul>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <div class="text-center mb-6">
+                <img src="https://kimi-web-img.moonshot.cn/img/thebargellist.wordpress.com/03169d14631160bbf91bf5d3035a34e6e7a14d8a.jpg" alt="Traditional Palestinian embroidery patterns" class="w-full h-32 object-cover rounded-lg mb-4" size="small" aspect="wide" query="Palestinian embroidery patterns" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <h3 class="serif text-xl font-bold">Cultural Sensitivity</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                Content is carefully designed to respect <a href="https://www.cambridge.org/core/journals/ai-edam/article/role-of-hofstedes-cultural-dimensions-in-the-design-of-user-interface-the-case-of-arabic/2F539DB877F7C28EAACBBB947C96E194" class="citation-link">cultural dimensions and values</a> while promoting language learning.
+              </p>
+              <ul class="text-sm space-y-1 text-gray-600">
+                <li>• Respect for traditions and customs</li>
+                <li>• Appropriate social interaction patterns</li>
+                <li>• Family-oriented learning contexts</li>
+                <li>• Community-focused scenarios</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Cultural Integration Examples -->
+          <div class="section-card rounded-xl p-8">
+            <h3 class="serif text-2xl font-bold mb-6 text-center">Cultural Learning Scenarios</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="space-y-4">
+                <h4 class="font-bold text-lg text-primary">Conversation Topics</h4>
+                <div class="space-y-3">
+                  <div class="bg-base-200/50 p-4 rounded-lg">
+                    <h5 class="font-semibold">Market Day in Gaza</h5>
+                    <p class="text-sm text-gray-600">Practicing shopping dialogues and bargaining in local markets</p>
+                  </div>
+                  <div class="bg-base-200/50 p-4 rounded-lg">
+                    <h5 class="font-semibold">Family Gatherings</h5>
+                    <p class="text-sm text-gray-600">Discussing traditional meals and family celebrations</p>
+                  </div>
+                  <div class="bg-base-200/50 p-4 rounded-lg">
+                    <h5 class="font-semibold">Local Traditions</h5>
+                    <p class="text-sm text-gray-600">Describing cultural practices and seasonal celebrations</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <h4 class="font-bold text-lg text-primary">Language Context</h4>
+                <div class="space-y-3">
+                  <div class="bg-base-200/50 p-4 rounded-lg">
+                    <h5 class="font-semibold">Ramallah Café</h5>
+                    <p class="text-sm text-gray-600">Ordering food and socializing in local café settings</p>
+                  </div>
+                  <div class="bg-base-200/50 p-4 rounded-lg">
+                    <h5 class="font-semibold">Village Life</h5>
+                    <p class="text-sm text-gray-600">Discussing daily routines in Palestinian villages</p>
+                  </div>
+                  <div class="bg-base-200/50 p-4 rounded-lg">
+                    <h5 class="font-semibold">Educational Settings</h5>
+                    <p class="text-sm text-gray-600">School and university conversation scenarios</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gamification -->
+      <section id="gamification" class="py-16 px-4 sm:px-6">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">Gamification Strategy</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-trophy text-primary mr-3"></i>
+                Reward System
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Comprehensive <a href="https://www.fabulingua.com/blog/gamification/" class="citation-link">gamification framework</a> motivates users through achievement and progress recognition.
+              </p>
+
+              <div class="space-y-4">
+                <div class="flex items-center justify-between p-3 bg-base-200/50 rounded-lg">
+                  <div class="flex items-center">
+                    <i class="fas fa-star text-warning mr-2"></i>
+                    <span class="font-semibold">Points System</span>
+                  </div>
+                  <span class="text-sm text-gray-600">For task completion and accuracy</span>
+                </div>
+
+                <div class="flex items-center justify-between p-3 bg-base-200/50 rounded-lg">
+                  <div class="flex items-center">
+                    <i class="fas fa-medal text-warning mr-2"></i>
+                    <span class="font-semibold">Badges &amp; Achievements</span>
+                  </div>
+                  <span class="text-sm text-gray-600">For milestones and skills</span>
+                </div>
+
+                <div class="flex items-center justify-between p-3 bg-base-200/50 rounded-lg">
+                  <div class="flex items-center">
+                    <i class="fas fa-lock-open text-warning mr-2"></i>
+                    <span class="font-semibold">Unlockable Content</span>
+                  </div>
+                  <span class="text-sm text-gray-600">Bonus lessons and features</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-chart-line text-primary mr-3"></i>
+                Progress Tracking
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Visual progress indicators and achievement milestones keep users engaged and motivated throughout their journey.
+              </p>
+
+              <div class="space-y-4">
+                <div class="bg-base-200/50 p-4 rounded-lg">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="font-semibold">Daily Progress</span>
+                    <span class="text-sm text-primary">75%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+                  </div>
+                </div>
+
+                <div class="bg-base-200/50 p-4 rounded-lg">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="font-semibold">Phase Completion</span>
+                    <span class="text-sm text-secondary">40%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-secondary h-2 rounded-full" style="width: 40%"></div>
+                  </div>
+                </div>
+
+                <div class="bg-base-200/50 p-4 rounded-lg">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="font-semibold">Overall Journey</span>
+                    <span class="text-sm text-accent">25%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-accent h-2 rounded-full" style="width: 25%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badge Collection -->
+          <div class="section-card rounded-xl p-8">
+            <h3 class="serif text-2xl font-bold mb-6 text-center">Achievement Badges</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-calendar-check text-primary text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-sm">Daily Learner</h4>
+                <p class="text-xs text-gray-600">7-day streak</p>
+              </div>
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-book text-secondary text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-sm">Vocabulary Master</h4>
+                <p class="text-xs text-gray-600">100 words learned</p>
+              </div>
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-microphone text-accent text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-sm">Fluency Star</h4>
+                <p class="text-xs text-gray-600">Perfect conversation</p>
+              </div>
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-info/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-globe text-info text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-sm">Cultural Explorer</h4>
+                <p class="text-xs text-gray-600">All culture lessons</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prototype Deliverables -->
+      <section id="deliverables" class="py-16 px-4 sm:px-6 bg-base-200/50">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">Prototype 1 Deliverables</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <div class="section-card rounded-xl p-8">
+              <div class="text-center mb-6">
+                <i class="fas fa-route text-4xl text-primary mb-4"></i>
+                <h3 class="serif text-xl font-bold">User Journey Map</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                Comprehensive flowchart detailing the daily interaction flow from lesson start to completion, including both online and offline paths.
+              </p>
+              <ul class="text-sm space-y-2 text-gray-600">
+                <li>• Step-by-step interaction sequences</li>
+                <li>• Decision points and branching paths</li>
+                <li>• Online/offline mode differences</li>
+                <li>• AI interaction touchpoints</li>
+              </ul>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <div class="text-center mb-6">
+                <i class="fas fa-mobile-alt text-4xl text-secondary mb-4"></i>
+                <h3 class="serif text-xl font-bold">Screen Mockups</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                Wireframes and mockups of key application screens including AI chat interface, feedback display, and progress tracking.
+              </p>
+              <ul class="text-sm space-y-2 text-gray-600">
+                <li>• AI chat conversation interface</li>
+                <li>• Feedback and correction screens</li>
+                <li>• Progress visualization dashboards</li>
+                <li>• Offline mode indicators</li>
+              </ul>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <div class="text-center mb-6">
+                <i class="fas fa-code text-4xl text-accent mb-4"></i>
+                <h3 class="serif text-xl font-bold">Technical Documentation</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                Detailed descriptions of AI interaction mechanisms and offline adaptation strategies for development planning.
+              </p>
+              <ul class="text-sm space-y-2 text-gray-600">
+                <li>• AI tutor persona and dialogue flow</li>
+                <li>• Real-time feedback algorithms</li>
+                <li>• Offline AI processing strategies</li>
+                <li>• Data synchronization protocols</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sample Wireframe -->
+          <div class="section-card rounded-xl p-8">
+            <h3 class="serif text-2xl font-bold mb-6 text-center">Sample Interface Wireframe</h3>
+            <div class="bg-white rounded-lg border-2 border-gray-200 p-6 max-w-2xl mx-auto">
+              <!-- App Header -->
+              <div class="bg-primary/10 p-4 rounded-t-lg">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="w-8 h-8 bg-primary rounded-full mr-3"></div>
+                    <div>
+                      <h4 class="font-bold text-sm">Day 15: My Family</h4>
+                      <p class="text-xs text-gray-600">Basic Foundations Phase</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <i class="fas fa-wifi-slash text-secondary"></i>
+                    <div class="w-8 h-4 bg-warning rounded-full flex items-center">
+                      <div class="w-3 h-3 bg-warning-content rounded-full ml-1"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chat Area -->
+              <div class="p-4 space-y-4 h-64 overflow-y-auto">
+                <div class="flex items-start space-x-3">
+                  <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                    <i class="fas fa-robot text-white text-xs"></i>
+                  </div>
+                  <div class="bg-base-200 rounded-lg p-3 max-w-xs">
+                    <p class="text-sm">Good morning! Today we&#39;ll learn to talk about family. Tell me about your family members.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-3 justify-end">
+                  <div class="bg-primary text-white rounded-lg p-3 max-w-xs">
+                    <p class="text-sm">I have mother, father, and two brothers.</p>
+                  </div>
+                  <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-white text-xs"></i>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-3">
+                  <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                    <i class="fas fa-trophy text-white text-xs"></i>
+                  </div>
+                  <div class="bg-success/20 rounded-lg p-3 max-w-xs">
+                    <p class="text-sm"><i class="fas fa-star text-warning mr-1"></i> Great! You earned 10 points.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Input Area -->
+              <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center space-x-2">
+                  <div class="flex-1 bg-base-200 rounded-full p-2 px-4">
+                    <p class="text-sm text-gray-500">Type your message...</p>
+                  </div>
+                  <button class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                    <i class="fas fa-microphone text-white"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Month Development -->
+      <section id="timeline" class="py-16 px-4 sm:px-6">
+        <div class="container mx-auto max-w-6xl">
+          <h2 class="serif text-4xl font-bold text-center mb-12 text-neutral">3-Month Development Plan</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-2xl font-bold mb-6">Agile Development Approach</h3>
+              <p class="text-gray-700 mb-4">
+                The project will follow an agile methodology with two-week sprints, focusing on delivering a Minimum Viable Product within the 3-month timeframe.
+              </p>
+              <div class="space-y-3">
+                <div class="flex items-center space-x-3">
+                  <div class="w-3 h-3 bg-primary rounded-full"></div>
+                  <span class="text-sm">Weekly sprint planning and reviews</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div class="w-3 h-3 bg-secondary rounded-full"></div>
+                  <span class="text-sm">Daily stand-up meetings</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div class="w-3 h-3 bg-accent rounded-full"></div>
+                  <span class="text-sm">Continuous integration and testing</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div class="w-3 h-3 bg-info rounded-full"></div>
+                  <span class="text-sm">Iterative feedback incorporation</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card rounded-xl p-8">
+              <h3 class="serif text-2xl font-bold mb-6">MVP Feature Prioritization</h3>
+              <p class="text-gray-700 mb-4">
+                Core features are prioritized for the initial release, with advanced capabilities planned for future updates.
+              </p>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between p-2 bg-primary/10 rounded">
+                  <span class="text-sm font-semibold">AI Conversation Core</span>
+                  <span class="text-xs bg-primary text-white px-2 py-1 rounded">P1</span>
+                </div>
+                <div class="flex items-center justify-between p-2 bg-secondary/10 rounded">
+                  <span class="text-sm font-semibold">Offline Functionality</span>
+                  <span class="text-xs bg-secondary text-white px-2 py-1 rounded">P1</span>
+                </div>
+                <div class="flex items-center justify-between p-2 bg-accent/10 rounded">
+                  <span class="text-sm font-semibold">Cultural Integration</span>
+                  <span class="text-xs bg-accent text-white px-2 py-1 rounded">P1</span>
+                </div>
+                <div class="flex items-center justify-between p-2 bg-gray-100 rounded">
+                  <span class="text-sm font-semibold">Advanced Gamification</span>
+                  <span class="text-xs bg-gray-500 text-white px-2 py-1 rounded">P2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Development Timeline -->
+          <div class="section-card rounded-xl p-8">
+            <h3 class="serif text-2xl font-bold mb-6 text-center">Development Timeline</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="text-2xl font-bold text-primary">1</span>
+                </div>
+                <h4 class="font-bold mb-2">Month 1: Foundation</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• Project setup and planning</li>
+                  <li>• Core AI architecture</li>
+                  <li>• Basic conversation engine</li>
+                  <li>• UI/UX framework</li>
+                </ul>
+              </div>
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="text-2xl font-bold text-secondary">2</span>
+                </div>
+                <h4 class="font-bold mb-2">Month 2: Development</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• Offline functionality</li>
+                  <li>• Speech recognition</li>
+                  <li>• Cultural integration</li>
+                  <li>• Basic gamification</li>
+                </ul>
+              </div>
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="text-2xl font-bold text-accent">3</span>
+                </div>
+                <h4 class="font-bold mb-2">Month 3: Testing</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• Comprehensive testing</li>
+                  <li>• Performance optimization</li>
+                  <li>• User feedback integration</li>
+                  <li>• MVP preparation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Considerations -->
+          <div class="section-card rounded-xl p-8 mt-8">
+            <h3 class="serif text-2xl font-bold mb-6 text-center">Key Technical Considerations</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-bold mb-4 text-primary">Feasibility Challenges</h4>
+                <ul class="space-y-2 text-sm text-gray-700">
+                  <li>• <strong>Offline AI Processing:</strong> Balancing capability with device constraints</li>
+                  <li>• <strong>Speech Recognition:</strong> On-device vs cloud-based processing</li>
+                  <li>• <strong>Data Synchronization:</strong> Seamless online/offline transitions</li>
+                  <li>• <strong>Cultural Personalization:</strong> Content adaptation and sensitivity</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="font-bold mb-4 text-secondary">Success Factors</h4>
+                <ul class="space-y-2 text-sm text-gray-700">
+                  <li>• <strong>Iterative Testing:</strong> Continuous feedback and improvement</li>
+                  <li>• <strong>User-Centered Design:</strong> Focus on Gaza learner needs</li>
+                  <li>• <strong>Technical Excellence:</strong> Robust and reliable architecture</li>
+                  <li>• <strong>Cultural Authenticity:</strong> Genuine Palestinian integration</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="py-12 px-4 sm:px-6 bg-neutral text-white">
+        <div class="container mx-auto max-w-6xl text-center">
+          <h3 class="serif text-2xl font-bold mb-4">AI-Powered English Learning for Gaza</h3>
+          <p class="text-gray-300 mb-6">A comprehensive 60-day journey designed to empower learners through culturally relevant, offline-first education</p>
+          <div class="flex justify-center space-x-8 text-sm text-gray-400">
+            <span>Prototype 1 Documentation</span>
+            <span>•</span>
+            <span>AI Language Learning</span>
+            <span>•</span>
+            <span>Cultural Integration</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Mobile TOC Toggle -->
+    <button id="tocToggle" class="lg:hidden fixed top-4 left-4 z-50 bg-primary text-white p-3 rounded-full shadow-lg">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <script>
+        // Mobile TOC Toggle
+        const tocToggle = document.getElementById('tocToggle');
+        const toc = document.querySelector('.toc-sticky');
+        
+        if (tocToggle) {
+            tocToggle.addEventListener('click', () => {
+                toc.classList.toggle('open');
+            });
+        }
+        
+        // Close TOC when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024 && 
+                !toc.contains(e.target) && 
+                !tocToggle.contains(e.target) && 
+                toc.classList.contains('open')) {
+                toc.classList.remove('open');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close mobile TOC after clicking
+                    if (window.innerWidth <= 1024) {
+                        toc.classList.remove('open');
+                    }
+                }
+            });
+        });
+        
+        // Highlight active section in TOC
+        function highlightActiveSection() {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('.toc-sticky a[href^="#"]');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 100 && rect.bottom >= 100) {
+                    currentSection = section.id;
+                }
+            });
+            
+            tocLinks.forEach(link => {
+                link.classList.remove('bg-primary', 'text-white');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('bg-primary', 'text-white');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', highlightActiveSection);
+        highlightActiveSection(); // Initial call
+    </script>
+  
+
+</body></html>
